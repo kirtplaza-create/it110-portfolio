@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class UpdateProjectRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        return $this->user() !== null && $this->user()->id === 1;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'title' => ['required', 'string', 'max:150'],
+            'category' => ['required', 'string', 'max:80'],
+            'description' => ['required', 'string', 'max:2000'],
+            'tech_stack' => ['nullable', 'string', 'max:255'],
+            'project_url' => ['nullable', 'url', 'max:255'],
+            'repo_url' => ['nullable', 'url', 'max:255'],
+            'featured' => ['sometimes', 'boolean'],
+        ];
+    }
+}
