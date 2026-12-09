@@ -17,11 +17,15 @@ const props = defineProps<{
 
 const page = usePage();
 const flashToast = computed(() => {
-    const toast = page.props.toast as { type?: string; message?: string } | undefined;
+    const toast = page.props.toast as
+        | { type?: string; message?: string }
+        | undefined;
     return toast?.message ?? null;
 });
 
-const unreadCount = computed(() => props.messages.filter((m) => !m.read_at).length);
+const unreadCount = computed(
+    () => props.messages.filter((m) => !m.read_at).length,
+);
 
 function markAsRead(id: number) {
     router.patch(`/inbox/${id}/read`, {}, { preserveScroll: true });
@@ -48,17 +52,30 @@ function formatDate(dateString: string) {
 
     <div class="min-h-full bg-[#13100e] text-[#f3ece4]">
         <div class="mx-auto w-full max-w-5xl space-y-6 p-4 sm:p-6">
-            <div class="flex flex-col justify-between gap-4 border-b border-[#2b231d] pb-5 sm:flex-row sm:items-center">
+            <div
+                class="flex flex-col justify-between gap-4 border-b border-[#2b231d] pb-5 sm:flex-row sm:items-center"
+            >
                 <div>
                     <div class="flex items-center gap-2">
-                        <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Workspace</p>
-                        <span class="rounded border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                        <p
+                            class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
+                        >
+                            Workspace
+                        </p>
+                        <span
+                            class="rounded border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-300"
+                        >
                             {{ unreadCount }} unread
                         </span>
                     </div>
-                    <h1 class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef]">Visitor Inbox</h1>
+                    <h1
+                        class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef]"
+                    >
+                        Visitor Inbox
+                    </h1>
                     <p class="mt-1 text-sm text-[#a89b8c]">
-                        Messages submitted through your public portfolio contact form.
+                        Messages submitted through your public portfolio contact
+                        form.
                     </p>
                 </div>
             </div>
@@ -74,7 +91,8 @@ function formatDate(dateString: string) {
                 v-if="messages.length === 0"
                 class="rounded-2xl border border-dashed border-[#342a22] bg-[#1b1613]/50 p-10 text-center text-sm text-[#a89b8c]"
             >
-                No messages yet. Submit one from the public portfolio contact form to test it.
+                No messages yet. Submit one from the public portfolio contact
+                form to test it.
             </div>
 
             <div v-else class="space-y-3">
@@ -88,10 +106,16 @@ function formatDate(dateString: string) {
                             : 'border-amber-400/40 bg-[#1b1613]'
                     "
                 >
-                    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                    <div
+                        class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start"
+                    >
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <h2 class="text-sm font-semibold text-[#faf5ef]">{{ item.name }}</h2>
+                                <h2
+                                    class="text-sm font-semibold text-[#faf5ef]"
+                                >
+                                    {{ item.name }}
+                                </h2>
                                 <a
                                     :href="`mailto:${item.email}`"
                                     class="text-xs text-amber-300 hover:underline"
@@ -111,7 +135,9 @@ function formatDate(dateString: string) {
                                     Read
                                 </span>
                             </div>
-                            <p class="mt-0.5 text-[11px] text-[#8c7d6f]">{{ formatDate(item.created_at) }}</p>
+                            <p class="mt-0.5 text-[11px] text-[#8c7d6f]">
+                                {{ formatDate(item.created_at) }}
+                            </p>
                         </div>
 
                         <div class="flex shrink-0 items-center gap-2">
@@ -133,7 +159,9 @@ function formatDate(dateString: string) {
                         </div>
                     </div>
 
-                    <p class="mt-3 whitespace-pre-line text-sm leading-relaxed text-[#d6cabd]">
+                    <p
+                        class="mt-3 text-sm leading-relaxed whitespace-pre-line text-[#d6cabd]"
+                    >
                         {{ item.message }}
                     </p>
                 </div>

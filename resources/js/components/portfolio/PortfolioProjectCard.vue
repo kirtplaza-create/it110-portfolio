@@ -21,7 +21,9 @@ const stackList = computed(() => {
     >
         <div>
             <div class="flex items-center justify-between gap-2">
-                <span class="rounded-md bg-[#28201a] px-2.5 py-1 text-xs font-medium text-[#d6cabd]">
+                <span
+                    class="rounded-md bg-[#28201a] px-2.5 py-1 text-xs font-medium text-[#d6cabd]"
+                >
                     {{ project.category }}
                 </span>
                 <span
@@ -32,7 +34,9 @@ const stackList = computed(() => {
                 </span>
             </div>
 
-            <h3 class="mt-4 text-lg font-semibold text-[#faf5ef] transition-colors group-hover:text-amber-300">
+            <h3
+                class="mt-4 text-lg font-semibold text-[#faf5ef] transition-colors group-hover:text-amber-300"
+            >
                 {{ project.title }}
             </h3>
 

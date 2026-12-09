@@ -11,7 +11,9 @@ const props = defineProps<{
 
 const page = usePage();
 const flashToast = computed(() => {
-    const toast = page.props.toast as { type?: string; message?: string } | undefined;
+    const toast = page.props.toast as
+        | { type?: string; message?: string }
+        | undefined;
     return toast?.message ?? null;
 });
 
@@ -101,7 +103,10 @@ function deleteProject(project: ProjectItem) {
 watch(
     () => props.projects,
     (list) => {
-        if (editingProject.value && !list.some((item) => item.id === editingProject.value?.id)) {
+        if (
+            editingProject.value &&
+            !list.some((item) => item.id === editingProject.value?.id)
+        ) {
             resetForm();
         }
     },
@@ -113,17 +118,30 @@ watch(
 
     <div class="min-h-full bg-[#13100e] text-[#f3ece4]">
         <div class="mx-auto w-full max-w-6xl space-y-6 p-4 sm:p-6">
-            <div class="flex flex-col justify-between gap-4 border-b border-[#2b231d] pb-5 sm:flex-row sm:items-center">
+            <div
+                class="flex flex-col justify-between gap-4 border-b border-[#2b231d] pb-5 sm:flex-row sm:items-center"
+            >
                 <div>
                     <div class="flex items-center gap-2">
-                        <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Workspace</p>
-                        <span class="rounded border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                        <p
+                            class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
+                        >
+                            Workspace
+                        </p>
+                        <span
+                            class="rounded border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-300"
+                        >
                             cat.exe · admin
                         </span>
                     </div>
-                    <h1 class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef]">Manage Projects</h1>
+                    <h1
+                        class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef]"
+                    >
+                        Manage Projects
+                    </h1>
                     <p class="mt-1 text-sm text-[#a89b8c]">
-                        Add, edit, and remove portfolio entries stored in PostgreSQL.
+                        Add, edit, and remove portfolio entries stored in
+                        PostgreSQL.
                     </p>
                 </div>
 
@@ -143,10 +161,16 @@ watch(
             </div>
 
             <div class="grid gap-6 lg:grid-cols-12">
-                <section class="rounded-2xl border border-[#2f261f] bg-[#1b1613]/90 p-5 lg:col-span-5">
+                <section
+                    class="rounded-2xl border border-[#2f261f] bg-[#1b1613]/90 p-5 lg:col-span-5"
+                >
                     <div class="mb-4 flex items-center justify-between">
                         <h2 class="text-base font-semibold text-[#faf5ef]">
-                            {{ editingProject ? `Edit: ${editingProject.title}` : 'Add New Project' }}
+                            {{
+                                editingProject
+                                    ? `Edit: ${editingProject.title}`
+                                    : 'Add New Project'
+                            }}
                         </h2>
                         <button
                             v-if="editingProject"
@@ -172,7 +196,9 @@ watch(
                                 label="Project Title"
                                 placeholder="e.g., Disaster Connect"
                                 validation="required|length:2,150"
-                                :validation-messages="{ required: 'Project title is required.' }"
+                                :validation-messages="{
+                                    required: 'Project title is required.',
+                                }"
                                 outer-class="space-y-1.5"
                                 label-class="block text-xs font-medium text-[#cfc3b5]"
                                 input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
@@ -204,7 +230,10 @@ watch(
                                 rows="4"
                                 placeholder="Summarize what the system solves, key workflows, and your role..."
                                 validation="required|length:5,2000"
-                                :validation-messages="{ required: 'Project description is required.' }"
+                                :validation-messages="{
+                                    required:
+                                        'Project description is required.',
+                                }"
                                 outer-class="space-y-1.5"
                                 label-class="block text-xs font-medium text-[#cfc3b5]"
                                 input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
@@ -259,7 +288,11 @@ watch(
                                     type="submit"
                                     class="w-full rounded-lg bg-amber-400 px-4 py-2.5 text-sm font-semibold text-[#13100e] transition hover:bg-amber-300"
                                 >
-                                    {{ editingProject ? 'Update Project' : 'Save Project' }}
+                                    {{
+                                        editingProject
+                                            ? 'Update Project'
+                                            : 'Save Project'
+                                    }}
                                 </button>
                             </div>
                         </div>
@@ -277,7 +310,8 @@ watch(
                         v-if="projects.length === 0"
                         class="rounded-2xl border border-dashed border-[#342a22] bg-[#1b1613]/50 p-8 text-center text-sm text-[#a89b8c]"
                     >
-                        No projects in PostgreSQL yet. Use the form on the left to add your first entry.
+                        No projects in PostgreSQL yet. Use the form on the left
+                        to add your first entry.
                     </div>
 
                     <div v-else class="space-y-3">

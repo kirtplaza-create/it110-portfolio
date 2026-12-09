@@ -2,10 +2,30 @@
 import { computed, ref } from 'vue';
 
 const moods = [
-    { label: 'zzz', title: 'cat.exe is sleeping — click to pet', awake: false, tailUp: false },
-    { label: 'purr...', title: 'cat.exe is purring — click again', awake: true, tailUp: true },
-    { label: 'pspsps?', title: 'cat.exe heard you — click again', awake: true, tailUp: false },
-    { label: 'loaf mode', title: 'cat.exe is loafing — click to nap', awake: false, tailUp: true },
+    {
+        label: 'zzz',
+        title: 'cat.exe is sleeping — click to pet',
+        awake: false,
+        tailUp: false,
+    },
+    {
+        label: 'purr...',
+        title: 'cat.exe is purring — click again',
+        awake: true,
+        tailUp: true,
+    },
+    {
+        label: 'pspsps?',
+        title: 'cat.exe heard you — click again',
+        awake: true,
+        tailUp: false,
+    },
+    {
+        label: 'loaf mode',
+        title: 'cat.exe is loafing — click to nap',
+        awake: false,
+        tailUp: true,
+    },
 ] as const;
 
 const moodIndex = ref(0);

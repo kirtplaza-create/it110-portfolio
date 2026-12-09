@@ -76,15 +76,35 @@ onUnmounted(() => {
 const skillGroups = [
     {
         label: 'Frontend & UI',
-        items: ['Vue 3', 'Inertia.js', 'TypeScript', 'Tailwind CSS', 'FormKit', 'HTML5 & CSS3'],
+        items: [
+            'Vue 3',
+            'Inertia.js',
+            'TypeScript',
+            'Tailwind CSS',
+            'FormKit',
+            'HTML5 & CSS3',
+        ],
     },
     {
         label: 'Backend & Databases',
-        items: ['Laravel', 'PHP', 'PostgreSQL', 'MySQL', 'Firebase', 'REST APIs'],
+        items: [
+            'Laravel',
+            'PHP',
+            'PostgreSQL',
+            'MySQL',
+            'Firebase',
+            'REST APIs',
+        ],
     },
     {
         label: 'Tools & Analytics',
-        items: ['Git & GitHub', 'Vite', 'Laravel Herd', 'Python (pandas)', 'Data Analysis'],
+        items: [
+            'Git & GitHub',
+            'Vite',
+            'Laravel Herd',
+            'Python (pandas)',
+            'Data Analysis',
+        ],
     },
 ];
 
@@ -102,7 +122,9 @@ const filteredProjects = computed(() => {
     const list =
         selectedCategory.value === 'All'
             ? [...props.projects]
-            : props.projects.filter((project) => project.category === selectedCategory.value);
+            : props.projects.filter(
+                  (project) => project.category === selectedCategory.value,
+              );
 
     return list.sort((a, b) => Number(b.featured) - Number(a.featured));
 });
@@ -111,15 +133,24 @@ const filteredProjects = computed(() => {
 <template>
     <Head :title="`${profile.name} — Portfolio`" />
 
-    <div id="top" class="min-h-screen bg-[#13100e] text-[#f3ece4] selection:bg-amber-400 selection:text-[#13100e]">
-        <header class="sticky top-0 z-20 border-b border-[#2b231d] bg-[#13100e]/90 backdrop-blur-md">
-            <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+    <div
+        id="top"
+        class="min-h-screen bg-[#13100e] text-[#f3ece4] selection:bg-amber-400 selection:text-[#13100e]"
+    >
+        <header
+            class="sticky top-0 z-20 border-b border-[#2b231d] bg-[#13100e]/90 backdrop-blur-md"
+        >
+            <div
+                class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8"
+            >
                 <a
                     href="#top"
                     class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#faf5ef]"
                     @click="activeSection = 'about'"
                 >
-                    <span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.6)]" />
+                    <span
+                        class="inline-block h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.6)]"
+                    />
                     <span>{{ profile.name }}</span>
                 </a>
 
@@ -160,24 +191,36 @@ const filteredProjects = computed(() => {
         </header>
 
         <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-            <section id="about" class="grid gap-8 border-b border-[#2b231d] pb-14 lg:grid-cols-12 lg:items-end">
+            <section
+                id="about"
+                class="grid gap-8 border-b border-[#2b231d] pb-14 lg:grid-cols-12 lg:items-end"
+            >
                 <div class="space-y-5 lg:col-span-8">
                     <div class="flex flex-wrap items-center gap-2">
-                        <div class="inline-flex items-center gap-2 rounded-full border border-[#2f261f] bg-[#1b1613] px-3 py-1 text-xs text-[#cfc3b5]">
+                        <div
+                            class="inline-flex items-center gap-2 rounded-full border border-[#2f261f] bg-[#1b1613] px-3 py-1 text-xs text-[#cfc3b5]"
+                        >
                             <span>{{ profile.role }}</span>
                             <span class="text-[#695a4d]">•</span>
                             <span>{{ profile.location }}</span>
                         </div>
-                        <span class="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] text-amber-300">
+                        <span
+                            class="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] text-amber-300"
+                        >
                             cat.exe · online
                         </span>
                     </div>
 
-                    <h1 class="text-3xl font-bold tracking-tight text-[#faf5ef] sm:text-5xl lg:leading-[1.1]">
-                        Crafting clean, reliable web systems from idea to interface.
+                    <h1
+                        class="text-3xl font-bold tracking-tight text-[#faf5ef] sm:text-5xl lg:leading-[1.1]"
+                    >
+                        Crafting clean, reliable web systems from idea to
+                        interface.
                     </h1>
 
-                    <p class="max-w-2xl text-base leading-relaxed text-[#a89b8c] sm:text-lg">
+                    <p
+                        class="max-w-2xl text-base leading-relaxed text-[#a89b8c] sm:text-lg"
+                    >
                         {{ profile.bio }}
                     </p>
 
@@ -197,28 +240,62 @@ const filteredProjects = computed(() => {
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
-                    <div class="relative rounded-xl border border-[#2f261f] bg-[#1b1613] p-4">
+                <div
+                    class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1"
+                >
+                    <div
+                        class="relative rounded-xl border border-[#2f261f] bg-[#1b1613] p-4"
+                    >
                         <CozyCatCompanion />
-                        <p class="text-xs uppercase tracking-wider text-[#8c7d6f]">Published Projects</p>
-                        <p class="mt-1 text-2xl font-bold text-[#faf5ef]">{{ projects.length }}</p>
+                        <p
+                            class="text-xs tracking-wider text-[#8c7d6f] uppercase"
+                        >
+                            Published Projects
+                        </p>
+                        <p class="mt-1 text-2xl font-bold text-[#faf5ef]">
+                            {{ projects.length }}
+                        </p>
                     </div>
 
-                    <div class="rounded-xl border border-[#2f261f] bg-[#1b1613] p-4">
-                        <p class="text-xs uppercase tracking-wider text-[#8c7d6f]">Core Stack</p>
-                        <p class="mt-1 text-sm font-semibold text-amber-300">Laravel · Vue 3 · PostgreSQL</p>
+                    <div
+                        class="rounded-xl border border-[#2f261f] bg-[#1b1613] p-4"
+                    >
+                        <p
+                            class="text-xs tracking-wider text-[#8c7d6f] uppercase"
+                        >
+                            Core Stack
+                        </p>
+                        <p class="mt-1 text-sm font-semibold text-amber-300">
+                            Laravel · Vue 3 · PostgreSQL
+                        </p>
                     </div>
                 </div>
             </section>
 
-            <section id="projects" class="scroll-mt-24 border-b border-[#2b231d] py-14">
-                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <section
+                id="projects"
+                class="scroll-mt-24 border-b border-[#2b231d] py-14"
+            >
+                <div
+                    class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
+                >
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Selected Work</p>
-                        <h2 class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl">Projects</h2>
+                        <p
+                            class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
+                        >
+                            Selected Work
+                        </p>
+                        <h2
+                            class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl"
+                        >
+                            Projects
+                        </h2>
                     </div>
 
-                    <div v-if="categories.length > 1" class="flex flex-wrap gap-2">
+                    <div
+                        v-if="categories.length > 1"
+                        class="flex flex-wrap gap-2"
+                    >
                         <button
                             v-for="category in categories"
                             :key="category"
@@ -236,7 +313,10 @@ const filteredProjects = computed(() => {
                     </div>
                 </div>
 
-                <div v-if="filteredProjects.length > 0" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div
+                    v-if="filteredProjects.length > 0"
+                    class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+                >
                     <PortfolioProjectCard
                         v-for="project in filteredProjects"
                         :key="project.id"
@@ -248,17 +328,29 @@ const filteredProjects = computed(() => {
                     v-else
                     class="mt-8 rounded-2xl border border-dashed border-[#342a22] bg-[#1b1613]/50 p-10 text-center"
                 >
-                    <p class="text-sm font-medium text-[#d6cabd]">No projects in this litter yet.</p>
+                    <p class="text-sm font-medium text-[#d6cabd]">
+                        No projects in this litter yet.
+                    </p>
                     <p class="mt-1 text-xs text-[#8c7d6f]">
-                        Sign in to the dashboard and open <strong class="text-[#cfc3b5]">Manage Projects</strong> to add your first entry.
+                        Sign in to the dashboard and open
+                        <strong class="text-[#cfc3b5]">Manage Projects</strong>
+                        to add your first entry.
                     </p>
                 </div>
             </section>
 
             <section id="skills" class="scroll-mt-24 py-14">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Capabilities</p>
-                    <h2 class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl">Skills & Stack</h2>
+                    <p
+                        class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
+                    >
+                        Capabilities
+                    </p>
+                    <h2
+                        class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl"
+                    >
+                        Skills & Stack
+                    </h2>
                 </div>
 
                 <div class="mt-8 grid gap-6 md:grid-cols-3">
@@ -267,7 +359,9 @@ const filteredProjects = computed(() => {
                         :key="group.label"
                         class="rounded-2xl border border-[#2f261f] bg-[#1b1613]/85 p-6"
                     >
-                        <h3 class="text-sm font-semibold text-[#faf5ef]">{{ group.label }}</h3>
+                        <h3 class="text-sm font-semibold text-[#faf5ef]">
+                            {{ group.label }}
+                        </h3>
                         <div class="mt-4 flex flex-wrap gap-2">
                             <span
                                 v-for="skill in group.items"
@@ -286,12 +380,23 @@ const filteredProjects = computed(() => {
             <PortfolioContactSection />
         </main>
 
-        <footer class="border-t border-[#2b231d] py-6 text-center text-xs text-[#8c7d6f]">
-            <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8">
-                <span>{{ profile.name }} • Built with Laravel, Vue, PostgreSQL &amp; cat supervision</span>
+        <footer
+            class="border-t border-[#2b231d] py-6 text-center text-xs text-[#8c7d6f]"
+        >
+            <div
+                class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 sm:flex-row sm:px-6 lg:px-8"
+            >
+                <span
+                    >{{ profile.name }} • Built with Laravel, Vue, PostgreSQL
+                    &amp; cat supervision</span
+                >
                 <div class="flex items-center gap-4">
-                    <span class="font-mono text-[11px] text-[#695a4d]">pspsps.sh · v1.0</span>
-                    <Link href="/login" class="hover:text-[#cfc3b5]">Dashboard Access</Link>
+                    <span class="font-mono text-[11px] text-[#695a4d]"
+                        >pspsps.sh · v1.0</span
+                    >
+                    <Link href="/login" class="hover:text-[#cfc3b5]"
+                        >Dashboard Access</Link
+                    >
                 </div>
             </div>
         </footer>

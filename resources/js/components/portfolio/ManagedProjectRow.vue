@@ -17,8 +17,12 @@ const emit = defineEmits<{
     >
         <div class="space-y-1.5">
             <div class="flex flex-wrap items-center gap-2">
-                <h3 class="text-sm font-semibold text-[#faf5ef]">{{ project.title }}</h3>
-                <span class="rounded bg-[#28201a] px-2 py-0.5 text-[11px] text-[#d6cabd]">
+                <h3 class="text-sm font-semibold text-[#faf5ef]">
+                    {{ project.title }}
+                </h3>
+                <span
+                    class="rounded bg-[#28201a] px-2 py-0.5 text-[11px] text-[#d6cabd]"
+                >
                     {{ project.category }}
                 </span>
                 <span

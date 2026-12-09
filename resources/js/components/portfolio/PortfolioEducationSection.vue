@@ -38,8 +38,16 @@ const educationHistory = [
 <template>
     <section id="education" class="border-t border-[#2b231d] py-14">
         <div>
-            <p class="text-xs font-semibold uppercase tracking-widest text-amber-400">Academic Background</p>
-            <h2 class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl">Education</h2>
+            <p
+                class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
+            >
+                Academic Background
+            </p>
+            <h2
+                class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl"
+            >
+                Education
+            </h2>
         </div>
 
         <div class="mt-8 space-y-4">
@@ -55,7 +63,9 @@ const educationHistory = [
             >
                 <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="text-base font-semibold text-[#faf5ef]">{{ item.degree }}</h3>
+                        <h3 class="text-base font-semibold text-[#faf5ef]">
+                            {{ item.degree }}
+                        </h3>
                         <span
                             v-if="item.current"
                             class="rounded border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[11px] text-amber-300"
@@ -64,14 +74,23 @@ const educationHistory = [
                         </span>
                     </div>
                     <p class="text-sm font-medium text-[#cfc3b5]">
-                        {{ item.institution }} <span class="text-[#695a4d]">•</span> <span class="text-[#a89b8c]">{{ item.location }}</span>
+                        {{ item.institution }}
+                        <span class="text-[#695a4d]">•</span> <span
+                            class="text-[#a89b8c]"
+                            >{{ item.location }}</span
+                        >
                     </p>
-                    <p v-if="item.notes" class="pt-1 text-xs leading-relaxed text-[#a89b8c]">
+                    <p
+                        v-if="item.notes"
+                        class="pt-1 text-xs leading-relaxed text-[#a89b8c]"
+                    >
                         {{ item.notes }}
                     </p>
                 </div>
 
-                <span class="shrink-0 rounded-lg border border-[#2f261f] bg-[#13100e] px-3 py-1 font-mono text-xs text-[#cfc3b5]">
+                <span
+                    class="shrink-0 rounded-lg border border-[#2f261f] bg-[#13100e] px-3 py-1 font-mono text-xs text-[#cfc3b5]"
+                >
                     {{ item.period }}
                 </span>
             </div>
