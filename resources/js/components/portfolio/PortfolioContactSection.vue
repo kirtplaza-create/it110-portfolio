@@ -84,7 +84,8 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
                     Send a Message
                 </h2>
                 <p class="text-sm leading-relaxed text-[#a89b8c]">
-                    Have a role, freelance project, or collaboration in mind? Leave a message below and I'll get back to you directly.
+                    Have a role, freelance project, or collaboration in mind?
+                    Leave a message below and I'll get back to you directly.
                 </p>
             </div>
 
