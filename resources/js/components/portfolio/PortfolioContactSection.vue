@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onBeforeUnmount, ref } from 'vue';
 import { router, usePage } from '@inertiajs/vue3';
 import type { FormKitNode } from '@formkit/core';
 
@@ -12,10 +12,30 @@ const flashToast = computed(() => {
 });
 
 const formKey = ref(0);
+const isSubmitting = ref(false);
+const sentMessage = ref<string | null>(null);
+let hideTimer: ReturnType<typeof setTimeout> | null = null;
+
 const formModel = ref({
     name: '',
     email: '',
     message: '',
+});
+
+function showSentBadge(message: string): void {
+    sentMessage.value = message;
+    if (hideTimer) {
+        clearTimeout(hideTimer);
+    }
+    hideTimer = setTimeout(() => {
+        sentMessage.value = null;
+    }, 4000);
+}
+
+onBeforeUnmount(() => {
+    if (hideTimer) {
+        clearTimeout(hideTimer);
+    }
 });
 
 function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
@@ -28,12 +48,21 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
         },
         {
             preserveScroll: true,
+            onStart: () => {
+                isSubmitting.value = true;
+            },
+            onFinish: () => {
+                isSubmitting.value = false;
+            },
             onError: (errors: Record<string, string>) => {
                 node?.setErrors([], errors);
             },
             onSuccess: () => {
                 formModel.value = { name: '', email: '', message: '' };
                 formKey.value += 1;
+                showSentBadge(
+                    flashToast.value ?? 'Thanks! Your message has been sent.',
+                );
             },
         },
     );
@@ -41,7 +70,7 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
 </script>
 
 <template>
-    <section id="contact" class="border-t border-[#2b231d] py-14">
+    <section id="contact" class="scroll-mt-24 border-t border-[#2b231d] py-14">
         <div class="grid gap-8 lg:grid-cols-12">
             <div class="space-y-3 lg:col-span-5">
                 <p
@@ -62,7 +91,7 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
             </div>
 
             <div
-                class="rounded-2xl border border-[#2f261f] bg-[#1b1613]/85 p-6 lg:col-span-7"
+                class="rounded-2xl border border-[#2f261f] bg-[#1b1613]/85 p-6 transition duration-200 hover:border-amber-400/50 hover:bg-[#1f1915] lg:col-span-7"
             >
                 <div
                     v-if="flashToast"
@@ -128,13 +157,37 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
                             message-class="text-xs text-rose-400 mt-1"
                         />
 
-                        <div>
+                        <div class="flex flex-wrap items-center gap-3">
                             <button
                                 type="submit"
-                                class="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-[#13100e] transition hover:bg-amber-300"
+                                :disabled="isSubmitting"
+                                class="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-semibold text-[#13100e] transition hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-60"
                             >
-                                Send Message
+                                {{
+                                    isSubmitting ? 'Sending...' : 'Send Message'
+                                }}
                             </button>
+
+                            <Transition
+                                enter-active-class="transition duration-200 ease-out"
+                                enter-from-class="opacity-0 translate-y-1"
+                                enter-to-class="opacity-100 translate-y-0"
+                                leave-active-class="transition duration-150 ease-in"
+                                leave-from-class="opacity-100"
+                                leave-to-class="opacity-0"
+                            >
+                                <div
+                                    v-if="sentMessage"
+                                    role="status"
+                                    aria-live="polite"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-300"
+                                >
+                                    <span
+                                        class="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                                    />
+                                    <span>{{ sentMessage }}</span>
+                                </div>
+                            </Transition>
                         </div>
                     </div>
                 </FormKit>

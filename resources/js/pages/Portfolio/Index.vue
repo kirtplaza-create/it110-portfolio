@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { Head, Link, usePage } from '@inertiajs/vue3';
-import CozyCatCompanion from '@/components/portfolio/CozyCatCompanion.vue';
+import PortfolioAboutSection from '@/components/portfolio/PortfolioAboutSection.vue';
 import PortfolioContactSection from '@/components/portfolio/PortfolioContactSection.vue';
 import PortfolioEducationSection from '@/components/portfolio/PortfolioEducationSection.vue';
+import PortfolioHomeSection from '@/components/portfolio/PortfolioHomeSection.vue';
 import PortfolioProjectCard from '@/components/portfolio/PortfolioProjectCard.vue';
+import PortfolioSkillsSection from '@/components/portfolio/PortfolioSkillsSection.vue';
 
 export interface ProjectItem {
     id: number;
@@ -29,20 +31,44 @@ const profile = {
     name: 'Kirt Gerald Plaza',
     role: 'BSIS Student & Full-Stack Web Developer',
     location: 'Butuan City, Philippines',
-    bio: 'Fourth-year Information Systems student at Caraga State University building practical web applications, operational dashboards, and data-driven systems with Laravel, Vue, Tailwind CSS, and PostgreSQL—usually accompanied by a cat.',
+    bio: 'Fourth-year Information System student at Caraga State University building practical web applications, operational dashboards, and data-driven systems with Laravel, Vue, Tailwind CSS, and PostgreSQL—usually accompanied by a cat.',
 };
 
 const navItems = [
-    { id: 'about', href: '#top', label: 'About' },
+    { id: 'home', href: '#top', label: 'Home' },
+    { id: 'about', href: '#about', label: 'About' },
     { id: 'projects', href: '#projects', label: 'Projects' },
     { id: 'skills', href: '#skills', label: 'Skills' },
     { id: 'education', href: '#education', label: 'Education' },
     { id: 'contact', href: '#contact', label: 'Contact' },
 ];
 
-const activeSection = ref<string>('about');
+const activeSection = ref<string>('home');
 
-const updateActiveSection = () => {
+const scrollToTarget = (
+    event: MouseEvent,
+    href: string,
+    sectionId?: string,
+): void => {
+    if (!href.startsWith('#')) {
+        return;
+    }
+
+    const targetId = href === '#top' ? 'top' : href.slice(1);
+    const targetEl = document.getElementById(targetId);
+
+    if (targetEl) {
+        event.preventDefault();
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.replaceState(null, '', href);
+    }
+
+    if (sectionId) {
+        activeSection.value = sectionId;
+    }
+};
+
+const updateActiveSection = (): void => {
     const scrollBottom = window.innerHeight + window.scrollY;
     const docHeight = document.documentElement.scrollHeight;
 
@@ -52,7 +78,7 @@ const updateActiveSection = () => {
     }
 
     const offset = 140;
-    let current = 'about';
+    let current = 'home';
 
     for (const item of navItems) {
         const el = document.getElementById(item.id);
@@ -72,41 +98,6 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener('scroll', updateActiveSection);
 });
-
-const skillGroups = [
-    {
-        label: 'Frontend & UI',
-        items: [
-            'Vue 3',
-            'Inertia.js',
-            'TypeScript',
-            'Tailwind CSS',
-            'FormKit',
-            'HTML5 & CSS3',
-        ],
-    },
-    {
-        label: 'Backend & Databases',
-        items: [
-            'Laravel',
-            'PHP',
-            'PostgreSQL',
-            'MySQL',
-            'Firebase',
-            'REST APIs',
-        ],
-    },
-    {
-        label: 'Tools & Analytics',
-        items: [
-            'Git & GitHub',
-            'Vite',
-            'Laravel Herd',
-            'Python (pandas)',
-            'Data Analysis',
-        ],
-    },
-];
 
 const selectedCategory = ref<string>('All');
 
@@ -135,7 +126,7 @@ const filteredProjects = computed(() => {
 
     <div
         id="top"
-        class="min-h-screen bg-[#13100e] text-[#f3ece4] selection:bg-amber-400 selection:text-[#13100e]"
+        class="min-h-screen scroll-smooth bg-[#13100e] text-[#f3ece4] selection:bg-amber-400 selection:text-[#13100e]"
     >
         <header
             class="sticky top-0 z-20 border-b border-[#2b231d] bg-[#13100e]/90 backdrop-blur-md"
@@ -146,7 +137,7 @@ const filteredProjects = computed(() => {
                 <a
                     href="#top"
                     class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#faf5ef]"
-                    @click="activeSection = 'about'"
+                    @click="scrollToTarget($event, '#top', 'home')"
                 >
                     <span
                         class="inline-block h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.6)]"
@@ -159,15 +150,23 @@ const filteredProjects = computed(() => {
                         v-for="item in navItems"
                         :key="item.id"
                         :href="item.href"
-                        class="transition"
+                        class="relative py-1 transition-colors duration-200"
                         :class="
                             activeSection === item.id
                                 ? 'font-medium text-amber-400'
                                 : 'text-[#a89b8c] hover:text-[#faf5ef]'
                         "
-                        @click="activeSection = item.id"
+                        @click="scrollToTarget($event, item.href, item.id)"
                     >
-                        {{ item.label }}
+                        <span>{{ item.label }}</span>
+                        <span
+                            class="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left rounded-full bg-amber-400 transition-transform duration-300 ease-out"
+                            :class="
+                                activeSection === item.id
+                                    ? 'scale-x-100 opacity-100'
+                                    : 'scale-x-0 opacity-0'
+                            "
+                        />
                     </a>
                 </nav>
 
@@ -190,87 +189,13 @@ const filteredProjects = computed(() => {
             </div>
         </header>
 
-        <main class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-            <section
-                id="about"
-                class="grid gap-8 border-b border-[#2b231d] pb-14 lg:grid-cols-12 lg:items-end"
-            >
-                <div class="space-y-5 lg:col-span-8">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <div
-                            class="inline-flex items-center gap-2 rounded-full border border-[#2f261f] bg-[#1b1613] px-3 py-1 text-xs text-[#cfc3b5]"
-                        >
-                            <span>{{ profile.role }}</span>
-                            <span class="text-[#695a4d]">•</span>
-                            <span>{{ profile.location }}</span>
-                        </div>
-                        <span
-                            class="rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 font-mono text-[11px] text-amber-300"
-                        >
-                            cat.exe · online
-                        </span>
-                    </div>
+        <main class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <PortfolioHomeSection @navigate="scrollToTarget" />
 
-                    <h1
-                        class="text-3xl font-bold tracking-tight text-[#faf5ef] sm:text-5xl lg:leading-[1.1]"
-                    >
-                        Crafting clean, reliable web systems from idea to
-                        interface.
-                    </h1>
-
-                    <p
-                        class="max-w-2xl text-base leading-relaxed text-[#a89b8c] sm:text-lg"
-                    >
-                        {{ profile.bio }}
-                    </p>
-
-                    <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <a
-                            href="#projects"
-                            class="rounded-lg bg-[#faf5ef] px-4 py-2.5 text-sm font-semibold text-[#13100e] transition hover:bg-[#e7ded3]"
-                        >
-                            Explore Projects
-                        </a>
-                        <a
-                            href="#skills"
-                            class="rounded-lg border border-[#322820] bg-[#1a1512] px-4 py-2.5 text-sm font-medium text-[#d6cabd] transition hover:border-[#4e3f33] hover:text-white"
-                        >
-                            View Tech Stack
-                        </a>
-                    </div>
-                </div>
-
-                <div
-                    class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1"
-                >
-                    <div
-                        class="relative rounded-xl border border-[#2f261f] bg-[#1b1613] p-4"
-                    >
-                        <CozyCatCompanion />
-                        <p
-                            class="text-xs tracking-wider text-[#8c7d6f] uppercase"
-                        >
-                            Published Projects
-                        </p>
-                        <p class="mt-1 text-2xl font-bold text-[#faf5ef]">
-                            {{ projects.length }}
-                        </p>
-                    </div>
-
-                    <div
-                        class="rounded-xl border border-[#2f261f] bg-[#1b1613] p-4"
-                    >
-                        <p
-                            class="text-xs tracking-wider text-[#8c7d6f] uppercase"
-                        >
-                            Core Stack
-                        </p>
-                        <p class="mt-1 text-sm font-semibold text-amber-300">
-                            Laravel · Vue 3 · PostgreSQL
-                        </p>
-                    </div>
-                </div>
-            </section>
+            <PortfolioAboutSection
+                :profile="profile"
+                :project-count="projects.length"
+            />
 
             <section
                 id="projects"
@@ -339,41 +264,7 @@ const filteredProjects = computed(() => {
                 </div>
             </section>
 
-            <section id="skills" class="scroll-mt-24 py-14">
-                <div>
-                    <p
-                        class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
-                    >
-                        Capabilities
-                    </p>
-                    <h2
-                        class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl"
-                    >
-                        Skills & Stack
-                    </h2>
-                </div>
-
-                <div class="mt-8 grid gap-6 md:grid-cols-3">
-                    <div
-                        v-for="group in skillGroups"
-                        :key="group.label"
-                        class="rounded-2xl border border-[#2f261f] bg-[#1b1613]/85 p-6"
-                    >
-                        <h3 class="text-sm font-semibold text-[#faf5ef]">
-                            {{ group.label }}
-                        </h3>
-                        <div class="mt-4 flex flex-wrap gap-2">
-                            <span
-                                v-for="skill in group.items"
-                                :key="skill"
-                                class="rounded-lg border border-[#2f261f] bg-[#13100e] px-3 py-1.5 text-xs text-[#cfc3b5]"
-                            >
-                                {{ skill }}
-                            </span>
-                        </div>
-                    </div>
-                </div>
-            </section>
+            <PortfolioSkillsSection />
 
             <PortfolioEducationSection />
 

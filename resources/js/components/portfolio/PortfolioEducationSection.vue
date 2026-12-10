@@ -1,23 +1,23 @@
 <script setup lang="ts">
 const educationHistory = [
     {
-        period: '2023 – Present',
-        degree: 'Bachelor of Science in Information Systems (BSIS)',
-        institution: 'Caraga State University – Main Campus',
+        period: '2023 - Present',
+        degree: 'Bachelor of Science in Information System (BSIS)',
+        institution: 'Caraga State University - Main Campus',
         location: 'Butuan City, Philippines',
         notes: 'Fourth-year standing • Capstone: Disaster Connect (AI-Assisted Disaster Reporting & Decision Support System)',
-        current: true,
+        current: false,
     },
     {
-        period: '2021 – 2023',
-        degree: 'Senior High School — STEM Strand',
+        period: '2021 - 2023',
+        degree: 'Senior High School - STEM Strand',
         institution: 'Merchant Marine Academy of Caraga Inc.',
         location: 'Butuan City, Philippines',
         notes: 'Science, Technology, Engineering, and Mathematics',
         current: false,
     },
     {
-        period: '2017 – 2021',
+        period: '2017 - 2021',
         degree: 'Junior High School',
         institution: 'Riverside Integrated Secondary School',
         location: 'Butuan City, Philippines',
@@ -25,7 +25,7 @@ const educationHistory = [
         current: false,
     },
     {
-        period: '2010 – 2017',
+        period: '2010 - 2017',
         degree: 'Elementary Education',
         institution: 'Riverside Central Elementary School',
         location: 'Butuan City, Philippines',
@@ -36,7 +36,10 @@ const educationHistory = [
 </script>
 
 <template>
-    <section id="education" class="border-t border-[#2b231d] py-14">
+    <section
+        id="education"
+        class="scroll-mt-24 border-t border-[#2b231d] py-14"
+    >
         <div>
             <p
                 class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
@@ -54,11 +57,11 @@ const educationHistory = [
             <div
                 v-for="item in educationHistory"
                 :key="item.degree"
-                class="flex flex-col justify-between gap-3 rounded-2xl border p-5 sm:flex-row sm:items-start"
+                class="flex flex-col justify-between gap-3 rounded-2xl border p-5 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1f1915] sm:flex-row sm:items-start"
                 :class="
                     item.current
-                        ? 'border-amber-400/35 bg-[#1b1613]'
-                        : 'border-[#2f261f] bg-[#1b1613]/75'
+                        ? 'border-amber-400/35 bg-[#1b1613] hover:border-amber-400/60'
+                        : 'border-[#2f261f] bg-[#1b1613]/75 hover:border-amber-400/50'
                 "
             >
                 <div class="space-y-1">
@@ -75,10 +78,8 @@ const educationHistory = [
                     </div>
                     <p class="text-sm font-medium text-[#cfc3b5]">
                         {{ item.institution }}
-                        <span class="text-[#695a4d]">•</span> <span
-                            class="text-[#a89b8c]"
-                            >{{ item.location }}</span
-                        >
+                        <span class="text-[#695a4d]">•</span>
+                        <span class="text-[#a89b8c]">{{ item.location }}</span>
                     </p>
                     <p
                         v-if="item.notes"

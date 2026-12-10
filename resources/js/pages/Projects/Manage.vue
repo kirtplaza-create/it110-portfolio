@@ -149,7 +149,7 @@ watch(
                     href="/"
                     class="inline-flex items-center justify-center rounded-lg border border-[#362c24] bg-[#1c1612] px-3.5 py-2 text-xs font-medium text-[#e5dcd2] transition hover:border-[#524337] hover:text-white sm:text-sm"
                 >
-                    View Public Portfolio ↗
+                    View Public Portfolio
                 </Link>
             </div>
 
