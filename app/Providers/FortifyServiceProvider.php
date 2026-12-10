@@ -53,18 +53,20 @@ class FortifyServiceProvider extends ServiceProvider
              *
              * @param  array<string, string>  $input
              */
-            public function update(User $user, array $input): void
+            public function update(mixed $user, array $input): void
             {
                 Validator::make($input, [
                     'current_password' => ['required', 'string', 'current_password:web'],
                     'password' => ['required', 'string', Password::defaults(), 'confirmed'],
                 ], [
                     'current_password.current_password' => __('The provided password does not match your current password.'),
-                ])->validateWithBag('updatePassword');
+                ])->validate();
 
-                $user->forceFill([
-                    'password' => Hash::make($input['password']),
-                ])->save();
+                if ($user instanceof User) {
+                    $user->forceFill([
+                        'password' => Hash::make($input['password']),
+                    ])->save();
+                }
             }
         });
     }
