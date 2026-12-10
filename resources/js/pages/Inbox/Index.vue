@@ -1,15 +1,10 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { Head, router, usePage } from '@inertiajs/vue3';
+import { computed, ref } from 'vue';
+import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import InboxMessageRow from '@/components/portfolio/InboxMessageRow.vue';
+import type { ContactMessageItem } from '@/types/portfolio';
 
-export interface ContactMessageItem {
-    id: number;
-    name: string;
-    email: string;
-    message: string;
-    read_at: string | null;
-    created_at: string;
-}
+type FilterTab = 'all' | 'unread' | 'read';
 
 const props = defineProps<{
     messages: ContactMessageItem[];
@@ -23,9 +18,33 @@ const flashToast = computed(() => {
     return toast?.message ?? null;
 });
 
+const activeFilter = ref<FilterTab>('all');
+const searchQuery = ref('');
+
 const unreadCount = computed(
     () => props.messages.filter((m) => !m.read_at).length,
 );
+
+const readCount = computed(
+    () => props.messages.filter((m) => Boolean(m.read_at)).length,
+);
+
+const filteredMessages = computed(() => {
+    const query = searchQuery.value.trim().toLowerCase();
+
+    return props.messages.filter((item) => {
+        if (activeFilter.value === 'unread' && item.read_at) return false;
+        if (activeFilter.value === 'read' && !item.read_at) return false;
+
+        if (!query) return true;
+
+        return (
+            item.name.toLowerCase().includes(query) ||
+            item.email.toLowerCase().includes(query) ||
+            item.message.toLowerCase().includes(query)
+        );
+    });
+});
 
 function markAsRead(id: number) {
     router.patch(`/inbox/${id}/read`, {}, { preserveScroll: true });
@@ -36,14 +55,9 @@ function deleteMessage(id: number) {
     router.delete(`/inbox/${id}`, { preserveScroll: true });
 }
 
-function formatDate(dateString: string) {
-    return new Date(dateString).toLocaleString('en-PH', {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-    });
+function clearFilters() {
+    activeFilter.value = 'all';
+    searchQuery.value = '';
 }
 </script>
 
@@ -74,10 +88,17 @@ function formatDate(dateString: string) {
                         Visitor Inbox
                     </h1>
                     <p class="mt-1 text-sm text-[#a89b8c]">
-                        Messages submitted through your public portfolio contact
-                        form.
+                        Inquiries and messages received through your portfolio
+                        contact form.
                     </p>
                 </div>
+
+                <Link
+                    href="/#contact"
+                    class="inline-flex items-center justify-center rounded-lg border border-[#362c24] bg-[#1c1612] px-3.5 py-2 text-xs font-medium text-[#e5dcd2] transition hover:border-[#524337] hover:text-white sm:text-sm"
+                >
+                    Open Contact Form
+                </Link>
             </div>
 
             <div
@@ -88,83 +109,102 @@ function formatDate(dateString: string) {
             </div>
 
             <div
-                v-if="messages.length === 0"
-                class="rounded-2xl border border-dashed border-[#342a22] bg-[#1b1613]/50 p-10 text-center text-sm text-[#a89b8c]"
+                class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center"
             >
-                No messages yet. Submit one from the public portfolio contact
-                form to test it.
+                <div
+                    class="inline-flex w-fit rounded-lg border border-[#2b231d] bg-[#1b1613] p-1"
+                >
+                    <button
+                        type="button"
+                        class="rounded-md px-3 py-1.5 text-xs font-medium transition"
+                        :class="
+                            activeFilter === 'all'
+                                ? 'bg-amber-400 text-[#13100e]'
+                                : 'text-[#a89b8c] hover:text-[#faf5ef]'
+                        "
+                        @click="activeFilter = 'all'"
+                    >
+                        All ({{ messages.length }})
+                    </button>
+                    <button
+                        type="button"
+                        class="rounded-md px-3 py-1.5 text-xs font-medium transition"
+                        :class="
+                            activeFilter === 'unread'
+                                ? 'bg-amber-400 text-[#13100e]'
+                                : 'text-[#a89b8c] hover:text-[#faf5ef]'
+                        "
+                        @click="activeFilter = 'unread'"
+                    >
+                        Unread ({{ unreadCount }})
+                    </button>
+                    <button
+                        type="button"
+                        class="rounded-md px-3 py-1.5 text-xs font-medium transition"
+                        :class="
+                            activeFilter === 'read'
+                                ? 'bg-amber-400 text-[#13100e]'
+                                : 'text-[#a89b8c] hover:text-[#faf5ef]'
+                        "
+                        @click="activeFilter = 'read'"
+                    >
+                        Read ({{ readCount }})
+                    </button>
+                </div>
+
+                <input
+                    v-model="searchQuery"
+                    type="search"
+                    placeholder="Search sender, email, or message..."
+                    class="w-full rounded-lg border border-[#322820] bg-[#1b1613] px-3.5 py-2 text-xs text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none sm:w-72 sm:text-sm"
+                />
+            </div>
+
+            <div
+                v-if="messages.length === 0"
+                class="rounded-2xl border border-dashed border-[#342a22] bg-[#1b1613]/50 p-12 text-center"
+            >
+                <p class="text-sm font-semibold text-[#faf5ef]">
+                    No messages yet
+                </p>
+                <p
+                    class="mx-auto mt-1 max-w-md text-xs text-[#a89b8c] sm:text-sm"
+                >
+                    Messages submitted through your public portfolio contact
+                    form will appear here for review.
+                </p>
+                <Link
+                    href="/#contact"
+                    class="mt-4 inline-flex items-center justify-center rounded-lg border border-[#362c24] bg-[#1c1612] px-4 py-2 text-xs font-medium text-[#e5dcd2] transition hover:border-[#524337] hover:text-white"
+                >
+                    View Public Contact Section
+                </Link>
+            </div>
+
+            <div
+                v-else-if="filteredMessages.length === 0"
+                class="rounded-2xl border border-dashed border-[#342a22] bg-[#1b1613]/50 p-10 text-center"
+            >
+                <p class="text-sm text-[#a89b8c]">
+                    No messages match your current filter or search query.
+                </p>
+                <button
+                    type="button"
+                    class="mt-3 text-xs font-medium text-amber-400 underline hover:text-amber-300"
+                    @click="clearFilters"
+                >
+                    Reset filters
+                </button>
             </div>
 
             <div v-else class="space-y-3">
-                <div
-                    v-for="item in messages"
+                <InboxMessageRow
+                    v-for="item in filteredMessages"
                     :key="item.id"
-                    class="rounded-xl border p-5 transition"
-                    :class="
-                        item.read_at
-                            ? 'border-[#2b231d] bg-[#1b1613]/60'
-                            : 'border-amber-400/40 bg-[#1b1613]'
-                    "
-                >
-                    <div
-                        class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start"
-                    >
-                        <div>
-                            <div class="flex flex-wrap items-center gap-2">
-                                <h2
-                                    class="text-sm font-semibold text-[#faf5ef]"
-                                >
-                                    {{ item.name }}
-                                </h2>
-                                <a
-                                    :href="`mailto:${item.email}`"
-                                    class="text-xs text-amber-300 hover:underline"
-                                >
-                                    {{ item.email }}
-                                </a>
-                                <span
-                                    v-if="!item.read_at"
-                                    class="rounded bg-amber-400/15 px-2 py-0.5 text-[11px] font-medium text-amber-300"
-                                >
-                                    New
-                                </span>
-                                <span
-                                    v-else
-                                    class="rounded bg-[#28201a] px-2 py-0.5 text-[11px] text-[#8c7d6f]"
-                                >
-                                    Read
-                                </span>
-                            </div>
-                            <p class="mt-0.5 text-[11px] text-[#8c7d6f]">
-                                {{ formatDate(item.created_at) }}
-                            </p>
-                        </div>
-
-                        <div class="flex shrink-0 items-center gap-2">
-                            <button
-                                v-if="!item.read_at"
-                                type="button"
-                                class="rounded-lg bg-amber-400 px-3 py-1.5 text-xs font-semibold text-[#13100e] transition hover:bg-amber-300"
-                                @click="markAsRead(item.id)"
-                            >
-                                Mark as Read
-                            </button>
-                            <button
-                                type="button"
-                                class="rounded-lg border border-rose-500/30 bg-rose-500/10 px-3 py-1.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20"
-                                @click="deleteMessage(item.id)"
-                            >
-                                Delete
-                            </button>
-                        </div>
-                    </div>
-
-                    <p
-                        class="mt-3 text-sm leading-relaxed whitespace-pre-line text-[#d6cabd]"
-                    >
-                        {{ item.message }}
-                    </p>
-                </div>
+                    :item="item"
+                    @mark-read="markAsRead"
+                    @delete="deleteMessage"
+                />
             </div>
         </div>
     </div>

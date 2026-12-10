@@ -9,7 +9,7 @@ class UpdateProjectRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null && $this->user()->id === 1;
+        return $this->user() !== null && $this->user()->id === 1; // Only allow the owner (user with ID 1) to update projects
     }
 
     /**

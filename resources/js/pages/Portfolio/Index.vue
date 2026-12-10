@@ -122,7 +122,7 @@ const filteredProjects = computed(() => {
 </script>
 
 <template>
-    <Head :title="`${profile.name} — Portfolio`" />
+    <Head :title="`${profile.name} - Portfolio`" />
 
     <div
         id="top"
