@@ -71,13 +71,6 @@ function formatDate(dateString: string) {
             </div>
 
             <div class="flex shrink-0 flex-wrap items-center gap-2">
-                <a
-                    :href="replyHref"
-                    class="rounded-lg border border-[#362c24] bg-[#13100e] px-3 py-1.5 text-xs font-medium text-[#e5dcd2] transition hover:border-[#524337] hover:text-white"
-                >
-                    Reply
-                </a>
-
                 <button
                     v-if="!item.read_at"
                     type="button"
