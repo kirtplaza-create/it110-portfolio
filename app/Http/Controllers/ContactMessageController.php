@@ -10,8 +10,10 @@ use Inertia\Response;
 
 class ContactMessageController extends Controller
 {
-    public function index(): Response
+    public function index(Request $request): Response
     {
+        abort_unless($request->user()?->id === 1, 403);
+
         return Inertia::render('Inbox/Index', [
             'messages' => ContactMessage::latest()->get(),
         ]);
@@ -33,8 +35,10 @@ class ContactMessageController extends Controller
         ]);
     }
 
-    public function markAsRead(ContactMessage $contactMessage): RedirectResponse
+    public function markAsRead(Request $request, ContactMessage $contactMessage): RedirectResponse
     {
+        abort_unless($request->user()?->id === 1, 403);
+
         if (is_null($contactMessage->read_at)) {
             $contactMessage->update(['read_at' => now()]);
         }
@@ -45,8 +49,10 @@ class ContactMessageController extends Controller
         ]);
     }
 
-    public function destroy(ContactMessage $contactMessage): RedirectResponse
+    public function destroy(Request $request, ContactMessage $contactMessage): RedirectResponse
     {
+        abort_unless($request->user()?->id === 1, 403);
+
         $contactMessage->delete();
 
         return back()->with('toast', [
