@@ -262,8 +262,7 @@ const filteredProjects = computed(() => {
                     </p>
                     <p class="mt-1 text-xs text-[#7d6e60] dark:text-[#8c7d6f]">
                         Sign in to the dashboard and open
-                        <strong
-                            class="text-[#3b3027] dark:text-[#cfc3b5]"
+                        <strong class="text-[#3b3027] dark:text-[#cfc3b5]"
                             >Manage Projects</strong
                         >
                         to add your first entry.
@@ -289,7 +288,8 @@ const filteredProjects = computed(() => {
                     &amp; cat supervision</span
                 >
                 <div class="flex items-center gap-4">
-                    <span class="font-mono text-[11px] text-[#9b8b7c] dark:text-[#695a4d]"
+                    <span
+                        class="font-mono text-[11px] text-[#9b8b7c] dark:text-[#695a4d]"
                         >pspsps.sh · v1.0</span
                     >
                     <Link

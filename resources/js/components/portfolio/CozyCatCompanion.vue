@@ -41,7 +41,6 @@ watch(resolvedAppearance, () => {
     moodIndex.value = 1;
 });
 
-
 const currentMood = computed(() => moods[moodIndex.value]);
 
 const palette = computed(() =>
@@ -127,12 +126,24 @@ function cycleMood() {
 
             <!-- Curled Tail -->
             <template v-if="currentMood.tailUp">
-                <rect x="11" y="11" width="1" height="2" :fill="palette.secondary" />
+                <rect
+                    x="11"
+                    y="11"
+                    width="1"
+                    height="2"
+                    :fill="palette.secondary"
+                />
                 <rect x="12" y="8" width="1" height="3" :fill="palette.main" />
                 <rect x="11" y="7" width="1" height="1" :fill="palette.main" />
             </template>
             <template v-else>
-                <rect x="11" y="12" width="2" height="1" :fill="palette.secondary" />
+                <rect
+                    x="11"
+                    y="12"
+                    width="2"
+                    height="1"
+                    :fill="palette.secondary"
+                />
                 <rect x="13" y="11" width="1" height="1" :fill="palette.main" />
             </template>
         </svg>
@@ -160,11 +171,23 @@ function cycleMood() {
 
             <!-- Tail -->
             <template v-if="currentMood.tailUp">
-                <rect x="13" y="5" width="1" height="2" :fill="palette.secondary" />
+                <rect
+                    x="13"
+                    y="5"
+                    width="1"
+                    height="2"
+                    :fill="palette.secondary"
+                />
                 <rect x="14" y="3" width="1" height="2" :fill="palette.main" />
             </template>
             <template v-else>
-                <rect x="13" y="7" width="2" height="1" :fill="palette.secondary" />
+                <rect
+                    x="13"
+                    y="7"
+                    width="2"
+                    height="1"
+                    :fill="palette.secondary"
+                />
                 <rect x="14" y="6" width="1" height="1" :fill="palette.main" />
             </template>
 
