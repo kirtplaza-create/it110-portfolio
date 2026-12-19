@@ -67,8 +67,41 @@ const palette = computed(() =>
           },
 );
 
+const meowFiles = [
+    '/sounds/meow1.mp3',
+    '/sounds/meow2.mp3',
+    '/sounds/meow3.mp3',
+    '/sounds/meow4.mp3',
+    '/sounds/meow5.mp3',
+] as const;
+
+let lastMeowIndex = -1;
+const meowCache = new Map<string, HTMLAudioElement>();
+
+function playMeow() {
+    if (typeof Audio === 'undefined') return;
+
+    let nextIndex = Math.floor(Math.random() * meowFiles.length);
+    if (nextIndex === lastMeowIndex) {
+        nextIndex = (nextIndex + 1) % meowFiles.length;
+    }
+    lastMeowIndex = nextIndex;
+
+    const src = meowFiles[nextIndex];
+    let audio = meowCache.get(src);
+    if (!audio) {
+        audio = new Audio(src);
+        audio.volume = 1.0;
+        meowCache.set(src, audio);
+    }
+
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+}
+
 function cycleMood() {
     moodIndex.value = (moodIndex.value + 1) % moods.length;
+    playMeow();
 }
 </script>
 
