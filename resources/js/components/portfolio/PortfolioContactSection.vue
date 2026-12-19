@@ -70,31 +70,36 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
 </script>
 
 <template>
-    <section id="contact" class="scroll-mt-24 border-t border-[#2b231d] py-14">
+    <section
+        id="contact"
+        class="scroll-mt-24 border-t border-[#e5dcd2] py-14 dark:border-[#2b231d]"
+    >
         <div class="grid gap-8 lg:grid-cols-12">
             <div class="space-y-3 lg:col-span-5">
                 <p
-                    class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
+                    class="text-xs font-semibold tracking-widest text-amber-600 uppercase dark:text-amber-400"
                 >
                     Get in Touch
                 </p>
                 <h2
-                    class="text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl"
+                    class="text-2xl font-bold tracking-tight text-[#1c1612] sm:text-3xl dark:text-[#faf5ef]"
                 >
                     Send a Message
                 </h2>
-                <p class="text-sm leading-relaxed text-[#a89b8c]">
+                <p
+                    class="text-sm leading-relaxed text-[#6e6054] dark:text-[#a89b8c]"
+                >
                     Have a role, freelance project, or collaboration in mind?
                     Leave a message below and I'll get back to you directly.
                 </p>
             </div>
 
             <div
-                class="rounded-2xl border border-[#2f261f] bg-[#1b1613]/85 p-6 transition duration-200 hover:border-amber-400/50 hover:bg-[#1f1915] lg:col-span-7"
+                class="rounded-2xl border border-[#e5dcd2] bg-white p-6 transition duration-200 hover:border-amber-500/60 hover:bg-[#fdfbf8] lg:col-span-7 dark:border-[#2f261f] dark:bg-[#1b1613]/85 dark:hover:border-amber-400/50 dark:hover:bg-[#1f1915]"
             >
                 <div
                     v-if="flashToast"
-                    class="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-300"
+                    class="mb-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-300"
                 >
                     {{ flashToast }}
                 </div>
@@ -118,9 +123,9 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
                                     required: 'Please enter your name.',
                                 }"
                                 outer-class="space-y-1.5"
-                                label-class="block text-xs font-medium text-[#cfc3b5]"
-                                input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
-                                message-class="text-xs text-rose-400 mt-1"
+                                label-class="block text-xs font-medium text-[#4f4338] dark:text-[#cfc3b5]"
+                                input-class="w-full rounded-lg border border-[#d6c9bc] bg-[#faf6f1] px-3 py-2 text-sm text-[#1c1612] placeholder-[#9b8b7c] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:placeholder-[#695a4d] dark:focus:border-amber-400"
+                                message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                             />
 
                             <FormKit
@@ -134,9 +139,9 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
                                     email: 'Enter a valid email address.',
                                 }"
                                 outer-class="space-y-1.5"
-                                label-class="block text-xs font-medium text-[#cfc3b5]"
-                                input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
-                                message-class="text-xs text-rose-400 mt-1"
+                                label-class="block text-xs font-medium text-[#4f4338] dark:text-[#cfc3b5]"
+                                input-class="w-full rounded-lg border border-[#d6c9bc] bg-[#faf6f1] px-3 py-2 text-sm text-[#1c1612] placeholder-[#9b8b7c] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:placeholder-[#695a4d] dark:focus:border-amber-400"
+                                message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                             />
                         </div>
 
@@ -151,9 +156,9 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
                                 required: 'Please enter a message.',
                             }"
                             outer-class="space-y-1.5"
-                            label-class="block text-xs font-medium text-[#cfc3b5]"
-                            input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
-                            message-class="text-xs text-rose-400 mt-1"
+                            label-class="block text-xs font-medium text-[#4f4338] dark:text-[#cfc3b5]"
+                            input-class="w-full rounded-lg border border-[#d6c9bc] bg-[#faf6f1] px-3 py-2 text-sm text-[#1c1612] placeholder-[#9b8b7c] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:placeholder-[#695a4d] dark:focus:border-amber-400"
+                            message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                         />
 
                         <div class="flex flex-wrap items-center gap-3">
@@ -179,10 +184,10 @@ function submitContact(data: Record<string, unknown>, node?: FormKitNode) {
                                     v-if="sentMessage"
                                     role="status"
                                     aria-live="polite"
-                                    class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-300"
+                                    class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs font-medium text-emerald-700 dark:text-emerald-300"
                                 >
                                     <span
-                                        class="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                                        class="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"
                                     />
                                     <span>{{ sentMessage }}</span>
                                 </div>

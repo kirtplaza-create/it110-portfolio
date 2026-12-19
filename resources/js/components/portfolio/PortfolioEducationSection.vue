@@ -38,16 +38,16 @@ const educationHistory = [
 <template>
     <section
         id="education"
-        class="scroll-mt-24 border-t border-[#2b231d] py-14"
+        class="scroll-mt-24 border-t border-[#e5dcd2] py-14 dark:border-[#2b231d]"
     >
         <div>
             <p
-                class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
+                class="text-xs font-semibold tracking-widest text-amber-600 uppercase dark:text-amber-400"
             >
                 Academic Background
             </p>
             <h2
-                class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef] sm:text-3xl"
+                class="mt-1 text-2xl font-bold tracking-tight text-[#1c1612] sm:text-3xl dark:text-[#faf5ef]"
             >
                 Education
             </h2>
@@ -57,40 +57,48 @@ const educationHistory = [
             <div
                 v-for="item in educationHistory"
                 :key="item.degree"
-                class="flex flex-col justify-between gap-3 rounded-2xl border p-5 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1f1915] sm:flex-row sm:items-start"
+                class="flex flex-col justify-between gap-3 rounded-2xl border p-5 transition duration-200 hover:-translate-y-0.5 hover:bg-[#fdfbf8] sm:flex-row sm:items-start dark:hover:bg-[#1f1915]"
                 :class="
                     item.current
-                        ? 'border-amber-400/35 bg-[#1b1613] hover:border-amber-400/60'
-                        : 'border-[#2f261f] bg-[#1b1613]/75 hover:border-amber-400/50'
+                        ? 'border-amber-500/45 bg-white hover:border-amber-500/70 dark:border-amber-400/35 dark:bg-[#1b1613] dark:hover:border-amber-400/60'
+                        : 'border-[#e5dcd2] bg-white hover:border-amber-500/60 dark:border-[#2f261f] dark:bg-[#1b1613]/75 dark:hover:border-amber-400/50'
                 "
             >
                 <div class="space-y-1">
                     <div class="flex flex-wrap items-center gap-2">
-                        <h3 class="text-base font-semibold text-[#faf5ef]">
+                        <h3
+                            class="text-base font-semibold text-[#1c1612] dark:text-[#faf5ef]"
+                        >
                             {{ item.degree }}
                         </h3>
                         <span
                             v-if="item.current"
-                            class="rounded border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-mono text-[11px] text-amber-300"
+                            class="rounded border border-amber-500/30 bg-amber-100 px-2 py-0.5 font-mono text-[11px] text-amber-800 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-300"
                         >
                             Current
                         </span>
                     </div>
-                    <p class="text-sm font-medium text-[#cfc3b5]">
+                    <p
+                        class="text-sm font-medium text-[#4f4338] dark:text-[#cfc3b5]"
+                    >
                         {{ item.institution }}
-                        <span class="text-[#695a4d]">•</span>
-                        <span class="text-[#a89b8c]">{{ item.location }}</span>
+                        <span class="text-[#9b8b7c] dark:text-[#695a4d]"
+                            >•</span
+                        >
+                        <span class="text-[#6e6054] dark:text-[#a89b8c]">{{
+                            item.location
+                        }}</span>
                     </p>
                     <p
                         v-if="item.notes"
-                        class="pt-1 text-xs leading-relaxed text-[#a89b8c]"
+                        class="pt-1 text-xs leading-relaxed text-[#6e6054] dark:text-[#a89b8c]"
                     >
                         {{ item.notes }}
                     </p>
                 </div>
 
                 <span
-                    class="shrink-0 rounded-lg border border-[#2f261f] bg-[#13100e] px-3 py-1 font-mono text-xs text-[#cfc3b5]"
+                    class="shrink-0 rounded-lg border border-[#e5dcd2] bg-[#faf6f1] px-3 py-1 font-mono text-xs text-[#4f4338] dark:border-[#2f261f] dark:bg-[#13100e] dark:text-[#cfc3b5]"
                 >
                     {{ item.period }}
                 </span>
