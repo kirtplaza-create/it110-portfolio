@@ -2,7 +2,10 @@
 
 A full-stack personal graduation portfolio and private owner dashboard built with **Laravel**, **Inertia.js**, **Vue 3**, **TypeScript**, **Tailwind CSS**, **FormKit**, and **PostgreSQL**.
 
----
+## Live Demo
+
+- **URL:** https://it110-portfolio-production.up.railway.app
+- **Hosting:** Railway (PostgreSQL database, HTTPS enforced in production)
 
 ## 1. Setup and Run Instructions
 
