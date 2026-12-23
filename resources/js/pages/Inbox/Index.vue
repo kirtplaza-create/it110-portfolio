@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import ConfirmDeleteModal from '@/components/portfolio/ConfirmDeleteModal.vue';
 import InboxMessageRow from '@/components/portfolio/InboxMessageRow.vue';
 import type { ContactMessageItem } from '@/types/portfolio';
 
@@ -20,6 +21,8 @@ const flashToast = computed(() => {
 
 const activeFilter = ref<FilterTab>('all');
 const searchQuery = ref('');
+const messageToDelete = ref<ContactMessageItem | null>(null);
+const isDeleting = ref(false);
 
 const unreadCount = computed(
     () => props.messages.filter((m) => !m.read_at).length,
@@ -51,8 +54,34 @@ function markAsRead(id: number) {
 }
 
 function deleteMessage(id: number) {
-    if (!window.confirm('Delete this message?')) return;
-    router.delete(`/inbox/${id}`, { preserveScroll: true });
+    messageToDelete.value =
+        props.messages.find((item) => item.id === id) ?? null;
+}
+
+function cancelDelete() {
+    if (isDeleting.value) {
+        return;
+    }
+
+    messageToDelete.value = null;
+}
+
+function confirmDelete() {
+    const target = messageToDelete.value;
+
+    if (!target || isDeleting.value) {
+        return;
+    }
+
+    isDeleting.value = true;
+
+    router.delete(`/inbox/${target.id}`, {
+        preserveScroll: true,
+        onFinish: () => {
+            isDeleting.value = false;
+            messageToDelete.value = null;
+        },
+    });
 }
 
 function clearFilters() {
@@ -207,5 +236,18 @@ function clearFilters() {
                 />
             </div>
         </div>
+
+        <ConfirmDeleteModal
+            :open="Boolean(messageToDelete)"
+            title="Delete message?"
+            confirm-label="Delete message"
+            :processing="isDeleting"
+            @close="cancelDelete"
+            @confirm="confirmDelete"
+        >
+            This will permanently delete the message from
+            <span class="font-medium text-[#faf5ef]">{{ messageToDelete?.name }}</span>.
+            This can't be undone.
+        </ConfirmDeleteModal>
     </div>
 </template>

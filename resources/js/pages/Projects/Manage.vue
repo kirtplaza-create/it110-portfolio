@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { Head, Link, router, usePage } from '@inertiajs/vue3';
+import ConfirmDeleteModal from '@/components/portfolio/ConfirmDeleteModal.vue';
 import ManagedProjectRow from '@/components/portfolio/ManagedProjectRow.vue';
 import ProjectFormModal from '@/components/portfolio/ProjectFormModal.vue';
 import type { ProjectItem } from '@/pages/Portfolio/Index.vue';
@@ -19,6 +20,8 @@ const flashToast = computed(() => {
 
 const isModalOpen = ref(false);
 const editingProject = ref<ProjectItem | null>(null);
+const projectToDelete = ref<ProjectItem | null>(null);
+const isDeleting = ref(false);
 
 function openCreateModal() {
     editingProject.value = null;
@@ -36,16 +39,36 @@ function closeModal() {
 }
 
 function deleteProject(project: ProjectItem) {
-    if (!window.confirm(`Delete "${project.title}" from your portfolio?`)) {
+    projectToDelete.value = project;
+}
+
+function cancelDelete() {
+    if (isDeleting.value) {
         return;
     }
 
-    if (editingProject.value?.id === project.id) {
+    projectToDelete.value = null;
+}
+
+function confirmDelete() {
+    const target = projectToDelete.value;
+
+    if (!target || isDeleting.value) {
+        return;
+    }
+
+    isDeleting.value = true;
+
+    if (editingProject.value?.id === target.id) {
         closeModal();
     }
 
-    router.delete(`/projects/${project.id}`, {
+    router.delete(`/projects/${target.id}`, {
         preserveScroll: true,
+        onFinish: () => {
+            isDeleting.value = false;
+            projectToDelete.value = null;
+        },
     });
 }
 
@@ -159,5 +182,18 @@ watch(
             :project="editingProject"
             @close="closeModal"
         />
+
+        <ConfirmDeleteModal
+            :open="Boolean(projectToDelete)"
+            title="Delete project?"
+            confirm-label="Delete project"
+            :processing="isDeleting"
+            @close="cancelDelete"
+            @confirm="confirmDelete"
+        >
+            This will permanently delete
+            <span class="font-medium text-[#faf5ef]">“{{ projectToDelete?.title }}”</span>.
+            This can't be undone.
+        </ConfirmDeleteModal>
     </div>
 </template>
