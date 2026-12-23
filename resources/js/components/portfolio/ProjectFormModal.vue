@@ -111,24 +111,26 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
     <Teleport to="body">
         <div
             v-if="open"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+            class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs dark:bg-black/75"
             @click.self="!submitting && emit('close')"
         >
             <div
                 role="dialog"
                 aria-modal="true"
-                class="w-full max-w-xl rounded-2xl border border-[#322820] bg-[#191411] p-6 text-[#f3ece4] shadow-2xl"
+                class="w-full max-w-xl rounded-2xl border border-[#e5dfd7] bg-white p-6 text-[#1f1914] shadow-2xl dark:border-[#322820] dark:bg-[#191411] dark:text-[#f3ece4]"
             >
                 <div
-                    class="mb-5 flex items-start justify-between gap-4 border-b border-[#2b231d] pb-4"
+                    class="mb-5 flex items-start justify-between gap-4 border-b border-[#e5dfd7] pb-4 dark:border-[#2b231d]"
                 >
                     <div>
                         <p
-                            class="font-mono text-[11px] tracking-wider text-amber-400 uppercase"
+                            class="font-mono text-[11px] tracking-wider text-amber-600 uppercase dark:text-amber-400"
                         >
                             {{ isEditing ? 'Update Entry' : 'New Entry' }}
                         </p>
-                        <h2 class="mt-0.5 text-lg font-semibold text-[#faf5ef]">
+                        <h2
+                            class="mt-0.5 text-lg font-semibold text-[#17120e] dark:text-[#faf5ef]"
+                        >
                             {{
                                 isEditing
                                     ? `Edit: ${project?.title}`
@@ -140,7 +142,7 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
                     <button
                         type="button"
                         :disabled="submitting"
-                        class="rounded-lg border border-[#322820] bg-[#13100e] px-2.5 py-1 text-xs font-medium text-[#a89b8c] transition hover:border-[#4e3f33] hover:text-[#faf5ef] disabled:opacity-50"
+                        class="rounded-lg border border-[#d8cfc4] bg-[#f8f6f3] px-2.5 py-1 text-xs font-medium text-[#6b5e51] transition hover:border-[#bfb2a3] hover:text-[#17120e] disabled:opacity-50 dark:border-[#322820] dark:bg-[#13100e] dark:text-[#a89b8c] dark:hover:border-[#4e3f33] dark:hover:text-[#faf5ef]"
                         @click="emit('close')"
                     >
                         Esc
@@ -166,9 +168,9 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
                                     required: 'Project title is required.',
                                 }"
                                 outer-class="space-y-1.5"
-                                label-class="block text-xs font-medium text-[#cfc3b5]"
-                                input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
-                                message-class="text-xs text-rose-400 mt-1"
+                                label-class="block text-xs font-medium text-[#5c5045] dark:text-[#cfc3b5]"
+                                input-class="w-full rounded-lg border border-[#d8cfc4] bg-[#f8f6f3] px-3 py-2 text-sm text-[#17120e] placeholder-[#9c8e7f] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:placeholder-[#695a4d] dark:focus:border-amber-400"
+                                message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                             />
 
                             <FormKit
@@ -184,9 +186,9 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
                                 ]"
                                 validation="required"
                                 outer-class="space-y-1.5"
-                                label-class="block text-xs font-medium text-[#cfc3b5]"
-                                input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] focus:border-amber-400 focus:outline-none"
-                                message-class="text-xs text-rose-400 mt-1"
+                                label-class="block text-xs font-medium text-[#5c5045] dark:text-[#cfc3b5]"
+                                input-class="w-full rounded-lg border border-[#d8cfc4] bg-[#f8f6f3] px-3 py-2 text-sm text-[#17120e] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:focus:border-amber-400"
+                                message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                             />
                         </div>
 
@@ -201,9 +203,9 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
                                 required: 'Project description is required.',
                             }"
                             outer-class="space-y-1.5"
-                            label-class="block text-xs font-medium text-[#cfc3b5]"
-                            input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
-                            message-class="text-xs text-rose-400 mt-1"
+                            label-class="block text-xs font-medium text-[#5c5045] dark:text-[#cfc3b5]"
+                            input-class="w-full rounded-lg border border-[#d8cfc4] bg-[#f8f6f3] px-3 py-2 text-sm text-[#17120e] placeholder-[#9c8e7f] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:placeholder-[#695a4d] dark:focus:border-amber-400"
+                            message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                         />
 
                         <FormKit
@@ -212,9 +214,9 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
                             label="Tech Stack (comma-separated)"
                             placeholder="Laravel, Vue 3, PostgreSQL, Tailwind CSS"
                             outer-class="space-y-1.5"
-                            label-class="block text-xs font-medium text-[#cfc3b5]"
-                            input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
-                            message-class="text-xs text-rose-400 mt-1"
+                            label-class="block text-xs font-medium text-[#5c5045] dark:text-[#cfc3b5]"
+                            input-class="w-full rounded-lg border border-[#d8cfc4] bg-[#f8f6f3] px-3 py-2 text-sm text-[#17120e] placeholder-[#9c8e7f] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:placeholder-[#695a4d] dark:focus:border-amber-400"
+                            message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                         />
 
                         <div class="grid gap-4 sm:grid-cols-2">
@@ -224,9 +226,9 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
                                 label="Live Project URL (optional)"
                                 placeholder="https://example.com"
                                 outer-class="space-y-1.5"
-                                label-class="block text-xs font-medium text-[#cfc3b5]"
-                                input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
-                                message-class="text-xs text-rose-400 mt-1"
+                                label-class="block text-xs font-medium text-[#5c5045] dark:text-[#cfc3b5]"
+                                input-class="w-full rounded-lg border border-[#d8cfc4] bg-[#f8f6f3] px-3 py-2 text-sm text-[#17120e] placeholder-[#9c8e7f] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:placeholder-[#695a4d] dark:focus:border-amber-400"
+                                message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                             />
 
                             <FormKit
@@ -235,9 +237,9 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
                                 label="Repository URL (optional)"
                                 placeholder="https://github.com/..."
                                 outer-class="space-y-1.5"
-                                label-class="block text-xs font-medium text-[#cfc3b5]"
-                                input-class="w-full rounded-lg border border-[#322820] bg-[#13100e] px-3 py-2 text-sm text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none"
-                                message-class="text-xs text-rose-400 mt-1"
+                                label-class="block text-xs font-medium text-[#5c5045] dark:text-[#cfc3b5]"
+                                input-class="w-full rounded-lg border border-[#d8cfc4] bg-[#f8f6f3] px-3 py-2 text-sm text-[#17120e] placeholder-[#9c8e7f] focus:border-amber-500 focus:outline-none dark:border-[#322820] dark:bg-[#13100e] dark:text-[#faf5ef] dark:placeholder-[#695a4d] dark:focus:border-amber-400"
+                                message-class="text-xs text-rose-600 dark:text-rose-400 mt-1"
                             />
                         </div>
 
@@ -247,17 +249,17 @@ function submitProject(data: Record<string, unknown>, node?: FormKitNode) {
                             label="Feature this project at the top of the portfolio"
                             outer-class="pt-1"
                             wrapper-class="flex items-center gap-2"
-                            label-class="text-xs text-[#cfc3b5]"
-                            input-class="h-4 w-4 rounded border-[#322820] bg-[#13100e] text-amber-400 focus:ring-amber-400"
+                            label-class="text-xs text-[#3d332a] dark:text-[#cfc3b5]"
+                            input-class="h-4 w-4 rounded border-[#d8cfc4] bg-[#f8f6f3] text-amber-500 focus:ring-amber-500 dark:border-[#322820] dark:bg-[#13100e] dark:text-amber-400 dark:focus:ring-amber-400"
                         />
 
                         <div
-                            class="flex items-center justify-end gap-3 border-t border-[#2b231d] pt-4"
+                            class="flex items-center justify-end gap-3 border-t border-[#e5dfd7] pt-4 dark:border-[#2b231d]"
                         >
                             <button
                                 type="button"
                                 :disabled="submitting"
-                                class="rounded-lg border border-[#362c24] bg-[#13100e] px-4 py-2 text-sm font-medium text-[#cfc3b5] transition hover:border-[#524337] hover:text-white disabled:opacity-50"
+                                class="rounded-lg border border-[#d8cfc4] bg-[#f8f6f3] px-4 py-2 text-sm font-medium text-[#2c241d] transition hover:border-[#bfb2a3] hover:text-[#17120e] disabled:opacity-50 dark:border-[#362c24] dark:bg-[#13100e] dark:text-[#cfc3b5] dark:hover:border-[#524337] dark:hover:text-white"
                                 @click="emit('close')"
                             >
                                 Cancel

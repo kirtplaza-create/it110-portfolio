@@ -93,30 +93,32 @@ function clearFilters() {
 <template>
     <Head title="Inbox" />
 
-    <div class="min-h-full bg-[#13100e] text-[#f3ece4]">
+    <div
+        class="min-h-full bg-[#f8f6f3] text-[#1f1914] dark:bg-[#13100e] dark:text-[#f3ece4]"
+    >
         <div class="mx-auto w-full max-w-5xl space-y-6 p-4 sm:p-6">
             <div
-                class="flex flex-col justify-between gap-4 border-b border-[#2b231d] pb-5 sm:flex-row sm:items-center"
+                class="flex flex-col justify-between gap-4 border-b border-[#e5dfd7] pb-5 sm:flex-row sm:items-center dark:border-[#2b231d]"
             >
                 <div>
                     <div class="flex items-center gap-2">
                         <p
-                            class="text-xs font-semibold tracking-widest text-amber-400 uppercase"
+                            class="text-xs font-semibold tracking-widest text-amber-600 uppercase dark:text-amber-400"
                         >
                             Workspace
                         </p>
                         <span
-                            class="rounded border border-amber-400/25 bg-amber-400/10 px-2 py-0.5 font-mono text-[10px] text-amber-300"
+                            class="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-700 dark:border-amber-400/25 dark:bg-amber-400/10 dark:text-amber-300"
                         >
                             {{ unreadCount }} unread
                         </span>
                     </div>
                     <h1
-                        class="mt-1 text-2xl font-bold tracking-tight text-[#faf5ef]"
+                        class="mt-1 text-2xl font-bold tracking-tight text-[#17120e] dark:text-[#faf5ef]"
                     >
                         Visitor Inbox
                     </h1>
-                    <p class="mt-1 text-sm text-[#a89b8c]">
+                    <p class="mt-1 text-sm text-[#6b5e51] dark:text-[#a89b8c]">
                         Inquiries and messages received through your portfolio
                         contact form.
                     </p>
@@ -124,7 +126,7 @@ function clearFilters() {
 
                 <Link
                     href="/#contact"
-                    class="inline-flex items-center justify-center rounded-lg border border-[#362c24] bg-[#1c1612] px-3.5 py-2 text-xs font-medium text-[#e5dcd2] transition hover:border-[#524337] hover:text-white sm:text-sm"
+                    class="inline-flex items-center justify-center rounded-lg border border-[#d8cfc4] bg-white px-3.5 py-2 text-xs font-medium text-[#2c241d] transition hover:border-[#bfb2a3] hover:text-[#17120e] sm:text-sm dark:border-[#362c24] dark:bg-[#1c1612] dark:text-[#e5dcd2] dark:hover:border-[#524337] dark:hover:text-white"
                 >
                     Open Contact Form
                 </Link>
@@ -132,7 +134,7 @@ function clearFilters() {
 
             <div
                 v-if="flashToast"
-                class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-300"
+                class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3 text-sm font-medium text-emerald-700 dark:text-emerald-300"
             >
                 {{ flashToast }}
             </div>
@@ -141,7 +143,7 @@ function clearFilters() {
                 class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center"
             >
                 <div
-                    class="inline-flex w-fit rounded-lg border border-[#2b231d] bg-[#1b1613] p-1"
+                    class="inline-flex w-fit rounded-lg border border-[#e5dfd7] bg-white p-1 dark:border-[#2b231d] dark:bg-[#1b1613]"
                 >
                     <button
                         type="button"
@@ -149,7 +151,7 @@ function clearFilters() {
                         :class="
                             activeFilter === 'all'
                                 ? 'bg-amber-400 text-[#13100e]'
-                                : 'text-[#a89b8c] hover:text-[#faf5ef]'
+                                : 'text-[#6b5e51] hover:text-[#17120e] dark:text-[#a89b8c] dark:hover:text-[#faf5ef]'
                         "
                         @click="activeFilter = 'all'"
                     >
@@ -161,7 +163,7 @@ function clearFilters() {
                         :class="
                             activeFilter === 'unread'
                                 ? 'bg-amber-400 text-[#13100e]'
-                                : 'text-[#a89b8c] hover:text-[#faf5ef]'
+                                : 'text-[#6b5e51] hover:text-[#17120e] dark:text-[#a89b8c] dark:hover:text-[#faf5ef]'
                         "
                         @click="activeFilter = 'unread'"
                     >
@@ -173,7 +175,7 @@ function clearFilters() {
                         :class="
                             activeFilter === 'read'
                                 ? 'bg-amber-400 text-[#13100e]'
-                                : 'text-[#a89b8c] hover:text-[#faf5ef]'
+                                : 'text-[#6b5e51] hover:text-[#17120e] dark:text-[#a89b8c] dark:hover:text-[#faf5ef]'
                         "
                         @click="activeFilter = 'read'"
                     >
@@ -185,26 +187,28 @@ function clearFilters() {
                     v-model="searchQuery"
                     type="search"
                     placeholder="Search sender, email, or message..."
-                    class="w-full rounded-lg border border-[#322820] bg-[#1b1613] px-3.5 py-2 text-xs text-[#faf5ef] placeholder-[#695a4d] focus:border-amber-400 focus:outline-none sm:w-72 sm:text-sm"
+                    class="w-full rounded-lg border border-[#d8cfc4] bg-white px-3.5 py-2 text-xs text-[#17120e] placeholder-[#9c8e7f] focus:border-amber-400 focus:outline-none sm:w-72 sm:text-sm dark:border-[#322820] dark:bg-[#1b1613] dark:text-[#faf5ef] dark:placeholder-[#695a4d]"
                 />
             </div>
 
             <div
                 v-if="messages.length === 0"
-                class="rounded-2xl border border-dashed border-[#342a22] bg-[#1b1613]/50 p-12 text-center"
+                class="rounded-2xl border border-dashed border-[#d8cfc4] bg-white/70 p-12 text-center dark:border-[#342a22] dark:bg-[#1b1613]/50"
             >
-                <p class="text-sm font-semibold text-[#faf5ef]">
+                <p
+                    class="text-sm font-semibold text-[#17120e] dark:text-[#faf5ef]"
+                >
                     No messages yet
                 </p>
                 <p
-                    class="mx-auto mt-1 max-w-md text-xs text-[#a89b8c] sm:text-sm"
+                    class="mx-auto mt-1 max-w-md text-xs text-[#6b5e51] sm:text-sm dark:text-[#a89b8c]"
                 >
                     Messages submitted through your public portfolio contact
                     form will appear here for review.
                 </p>
                 <Link
                     href="/#contact"
-                    class="mt-4 inline-flex items-center justify-center rounded-lg border border-[#362c24] bg-[#1c1612] px-4 py-2 text-xs font-medium text-[#e5dcd2] transition hover:border-[#524337] hover:text-white"
+                    class="mt-4 inline-flex items-center justify-center rounded-lg border border-[#d8cfc4] bg-white px-4 py-2 text-xs font-medium text-[#2c241d] transition hover:border-[#bfb2a3] hover:text-[#17120e] dark:border-[#362c24] dark:bg-[#1c1612] dark:text-[#e5dcd2] dark:hover:border-[#524337] dark:hover:text-white"
                 >
                     View Public Contact Section
                 </Link>
@@ -212,14 +216,14 @@ function clearFilters() {
 
             <div
                 v-else-if="filteredMessages.length === 0"
-                class="rounded-2xl border border-dashed border-[#342a22] bg-[#1b1613]/50 p-10 text-center"
+                class="rounded-2xl border border-dashed border-[#d8cfc4] bg-white/70 p-10 text-center dark:border-[#342a22] dark:bg-[#1b1613]/50"
             >
-                <p class="text-sm text-[#a89b8c]">
+                <p class="text-sm text-[#6b5e51] dark:text-[#a89b8c]">
                     No messages match your current filter or search query.
                 </p>
                 <button
                     type="button"
-                    class="mt-3 text-xs font-medium text-amber-400 underline hover:text-amber-300"
+                    class="mt-3 text-xs font-medium text-amber-600 underline hover:text-amber-500 dark:text-amber-400 dark:hover:text-amber-300"
                     @click="clearFilters"
                 >
                     Reset filters
@@ -246,7 +250,7 @@ function clearFilters() {
             @confirm="confirmDelete"
         >
             This will permanently delete the message from
-            <span class="font-medium text-[#faf5ef]">{{
+            <span class="font-medium text-[#17120e] dark:text-[#faf5ef]">{{
                 messageToDelete?.name
             }}</span
             >. This can't be undone.
