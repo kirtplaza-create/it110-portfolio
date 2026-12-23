@@ -192,8 +192,9 @@ watch(
             @confirm="confirmDelete"
         >
             This will permanently delete
-            <span class="font-medium text-[#faf5ef]">“{{ projectToDelete?.title }}”</span>.
-            This can't be undone.
+            <span class="font-medium text-[#faf5ef]"
+                >“{{ projectToDelete?.title }}”</span
+            >. This can't be undone.
         </ConfirmDeleteModal>
     </div>
 </template>

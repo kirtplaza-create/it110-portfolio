@@ -246,8 +246,10 @@ function clearFilters() {
             @confirm="confirmDelete"
         >
             This will permanently delete the message from
-            <span class="font-medium text-[#faf5ef]">{{ messageToDelete?.name }}</span>.
-            This can't be undone.
+            <span class="font-medium text-[#faf5ef]">{{
+                messageToDelete?.name
+            }}</span
+            >. This can't be undone.
         </ConfirmDeleteModal>
     </div>
 </template>
