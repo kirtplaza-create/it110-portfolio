@@ -5,7 +5,7 @@ const educationHistory = [
         degree: 'Bachelor of Science in Information System (BSIS)',
         institution: 'Caraga State University - Main Campus',
         location: 'Butuan City, Philippines',
-        notes: 'Fourth-year standing • Capstone: Disaster Connect (AI-Assisted Disaster Reporting & Decision Support System)',
+        notes: 'Fourth-year standing • Capstone: Disaster Connect: An AI-Assisted Disaster Reporting, Evacuation Monitoring, and Decision Support System',
         current: false,
     },
     {
